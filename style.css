@@ -1,0 +1,141 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #121212;
+  color: white;
+  text-align: center;
+  margin: 0;
+  padding: 10px;
+  user-select: none;
+}
+
+h1 {
+  margin-bottom: 5px;
+}
+
+#timer {
+  font-size: 24px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+#timer.blink {
+  animation: blinkRed 1s steps(1) infinite;
+  color: red;
+}
+
+@keyframes blinkRed {
+  50% {
+    color: transparent;
+  }
+}
+
+#message {
+  font-size: 28px;
+  margin: 15px 0;
+  font-weight: bold;
+  min-height: 40px;
+}
+
+#labyrinth {
+  margin: 0 auto;
+  width: 360px; /* 12 cells * 30px */
+  height: 360px;
+  display: grid;
+  grid-template-columns: repeat(12, 30px);
+  grid-template-rows: repeat(12, 30px);
+  gap: 2px;
+  position: relative;
+  background: #222;
+  border: 3px solid #555;
+  border-radius: 8px;
+  filter: brightness(0.3);
+}
+
+.cell {
+  width: 30px;
+  height: 30px;
+  background: #555;
+  border-radius: 4px;
+  box-sizing: border-box;
+  position: relative;
+  transition: background-color 0.3s;
+}
+
+/* Different cell types */
+.cell.wall {
+  background: #000;
+}
+
+.cell.start {
+  background: #0a74da; /* blau Start */
+}
+
+.cell.goal {
+  background: #0f9d58; /* grün Ziel */
+}
+
+.cell.red-fall {
+  background: linear-gradient(to bottom, #ff4d4d 0%, #b20000 100%);
+  border: 1px solid #800000;
+}
+
+.cell.black-fall {
+  background: radial-gradient(circle at center, #222 60%, #000 100%);
+  border: 1px solid #111;
+}
+
+.cell.purple-fall {
+  background: linear-gradient(to bottom, #a020f0 0%, #5200a0 100%);
+  border: 1px solid #350070;
+}
+
+/* Player cell */
+.cell.player {
+  background: url('https://i.imgur.com/4NQFG4Q.png') no-repeat center center;
+  background-size: contain;
+  filter: drop-shadow(0 0 2px cyan);
+  z-index: 10;
+}
+
+/* Dark mode vision: only visible cells */
+.cell.visible {
+  filter: brightness(1) !important;
+}
+
+#controls {
+  margin-top: 20px;
+  user-select: none;
+}
+
+#controls button {
+  font-size: 28px;
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 8px;
+  background: #333;
+  color: white;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s;
+}
+
+#controls button:hover {
+  background: #0a74da;
+}
+
+#retryBtn {
+  margin-top: 20px;
+  font-size: 22px;
+  padding: 10px 30px;
+  border-radius: 15px;
+  background: #ffcc00;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+#retryBtn:hover {
+  background: #ffaa00;
+}
